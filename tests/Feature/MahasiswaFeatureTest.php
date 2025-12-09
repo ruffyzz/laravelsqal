@@ -5,14 +5,12 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
+use App\Models\Mahasiswa;
+
+
 
 class MahasiswaFeatureTest extends TestCase
 {
-    /**
-     * A basic feature test example.
-     */
-    use RefreshDatabase;
-
     public function test_create(): void
     {
         $response = $this->post('/mahasiswa',[
@@ -32,4 +30,15 @@ class MahasiswaFeatureTest extends TestCase
             'nama_lengkap' => 'Rafi Aryasuta'
         ]);
     }
+
+    public function test_read()
+    {
+        $mahasiswa = Mahasiswa::factory()->create();
+
+        $response = $this->get('/mahasiswa/' . $mahasiswa->id);
+
+        $response->assertStatus(200);
+        $response->assertSee($mahasiswa->nama_lengkap);
+    }
+
 }
